@@ -1289,5 +1289,22 @@
   ],
   "score": 84,
   "msg_id": 113
+ },
+ "5a94fa017d": {
+  "title": "Network&Cyber Security Administrator",
+  "link": "https://tr.linkedin.com/jobs/view/network-cyber-security-administrator-at-tav-technologies-4495197144",
+  "company": "TAV Technologies",
+  "location": "Istanbul, Türkiye",
+  "source": "LinkedIn",
+  "snippet": "Are you ready to join TAV Technologies family and create the aviation of tomorrow ? Now It is your time to be a part of future ! Who We Are? TAV Technologies, a subsidiary of TAV Airports Holding which is a member of Groupe ADP, is a leading technology brand; designing, developing, and implementing aviation software solutions and services globally. TAV Technologies provides technology solutions to the aviation industry across 4 continents and over 20 countries, serving over 50 airports with a diverse portfolio of 40+ products and services. What We Do: We bring unparalleled levels of efficiency and innovation to help our clients become digital leaders and enable them to disrupt the aviation ecosystem. We do this by employing the best people in the industry working with a product-minded focus and a pragmatic, hands-on approach. TAV Technologies as a formally recognized Research and Development (R&D) center highlights its commitment to advancing technological capabilities and developing new solutions to meet the market's changing needs. Our Culture: TAV Technologies offers the opportunities to work on innovative and international projects with the latest technologies in an agile and open-minded environment, develop and reward those who add value to create the aviation of tomorrow. Our Team: As TAV Technologies, we believe in One Team Culture and highly competitive solutions can only be developed by the motivated and enthusiastic team. That is why our team members have been selected among the top engineers and specialists in their fields. We are experts in developing solutions for aviation organizations. We win as a team !! You’ll collaborate and innovate with explorer spirited teams to shape cutting-edge technologies and digital transformation. We are looking for a talented, motivated Network&Security Administrator for Network Team. If you are a master of our skill-set but has the flexibility and openness to learn new things and adapt to changes. Come & Join us to shape the future of aviation technologies !! Job Description We are looking for a Network & Security Administrator to join our technology team, responsible for the design, implementation, administration, and maintenance of enterprise network and network security infrastructures. The successful candidate will ensure the availability, performance, security, and operational continuity of network services across multiple locations in a mission-critical, 24/7 operational environment. Key Responsibilities Configure, administer, and maintain enterprise LAN, WAN, WLAN, and data center network infrastructures. Manage and troubleshoot multi-vendor network and network security technologies. Configure and maintain enterprise firewalls, VPNs, IPS, WAF, and network access control (NAC) solutions. Implement and maintain network segmentation, VLAN, VRF, and secure network architectures. Monitor network availability, performance, capacity, and security events, ensuring timely response to incidents and crit",
+  "matched": [
+   "vpn",
+   "aci",
+   "firewall",
+   "vlan",
+   "data center"
+  ],
+  "score": 95,
+  "msg_id": 114
  }
 }
