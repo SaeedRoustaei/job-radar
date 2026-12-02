@@ -1273,5 +1273,21 @@
   ],
   "score": 95,
   "msg_id": 112
+ },
+ "4077ad8f69": {
+  "title": "IT Security Engineer",
+  "link": "https://iq.linkedin.com/jobs/view/it-security-engineer-at-onyxes-technologies-4496752225",
+  "company": "Onyxes Technologies",
+  "location": "Baghdad Governorate, Iraq",
+  "source": "LinkedIn",
+  "snippet": "This is a full-time, on-site role located in Al Jadriyah, Baghdad. The successful candidate will be responsible for safeguarding the company and its client's computer systems and networks from potential security breaches to cyber threats and will work on different security tools and systems like (Vulnerability Management, Incident Response, Network Monitoring, SIEM solution, EDR System, WAF, Security Auditing and Security Documentation). He will also be part of the security operation center team to ensure the confidentiality, integrity, and availability of information systems. Role & Responsibilities Support Firewalls related connectivity and performance issues. Support Web filtering system updates and URL customizations. Support Internet performance and utilization monitoring reporting Support to Keep track of utilized capacities and communicate requirement of additional capacities (licenses, storage, processing, backup, etc) at least one quarter in advance. Manage, document and address customer expectations & requirements. Support in Managing all service requests and complaints from the client through ticketing system, change the status of the tickets according to ticket life-cycle and close the tickets as per SLA. Extend the alarms monitoring to the IT-Front Office team, resolve alarms and open L-3 tickets if required. Support IPSEC tunnels configuration and maintenance. Assist with applications/tools including but not limited to SIEM, IPS, NetFlow and e-mail gateway protection. Assist with vulnerability assessments and penetration testing for specific applications, services, networks, and servers as required. Qualifications & Requirements BSc. Computer Engineer/Science or relevant experience CCNA Security, CompTIA Security+, CCNP Security Networking principles (Preferred) understanding of the operating Systems (Preferred) Microsoft Office skills (Word, Excel, PowerPoint, and Outlook (Preferred) Excellent verbal and written communication (Preferred) Organized and able to meet deadlines (Preferred) ISP/Communication Providers (Preferred) IT Equipment Expert (Preferred)",
+  "matched": [
+   "ipsec",
+   "monitoring",
+   "aci",
+   "firewall"
+  ],
+  "score": 84,
+  "msg_id": 113
  }
 }
