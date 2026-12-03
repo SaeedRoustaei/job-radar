@@ -1323,5 +1323,23 @@
   ],
   "score": 95,
   "msg_id": 115
+ },
+ "0f01031a39": {
+  "title": "IP Security (Sr.) Engineer",
+  "link": "https://iq.linkedin.com/jobs/view/ip-security-sr-engineer-at-korek-telecom-4495459767",
+  "company": "Korek Telecom",
+  "location": "Erbil, Erbil Governorate, Iraq",
+  "source": "LinkedIn",
+  "snippet": "Summary To plan, implement, manage, and maintain the organization's IP network security infrastructure, ensuring the confidentiality, integrity, availability, and resilience of network systems and services. The IP Security (Sr) Engineer will be responsible for the administration, operation, optimization, and troubleshooting of key security solutions, including FortiGate Firewalls, Network Access Control (NAC), Web Application Firewalls (WAF), and Two-Factor/Multi-Factor Authentication (2FA/MFA) platforms. The role is also responsible for strengthening the organization's security posture through security policy enforcement, vulnerability mitigation, incident investigation, security infrastructure upgrades, and proactive monitoring, while ensuring business continuity and compliance with corporate security policies and industry best practices. Key Responsibilities Plan, design, implement, operate, and maintain IP network security infrastructure to ensure secure and reliable business operations. Configure, administer, and troubleshoot FortiGate Firewalls, including security policies, NAT, VPN, IPS, application control, web filtering, and high availability (HA). Manage and maintain Network Access Control (NAC) solutions, including endpoint authentication, authorization, profiling, and access policy enforcement. Configure, manage, and optimize Web Application Firewall (WAF) solutions to protect web applications and APIs against cyberattacks, including OWASP Top 10 threats. Administer and maintain Two-Factor and Multi-Factor Authentication (2FA/MFA) solutions and their integration with corporate systems, VPN services, and applications. Manage and troubleshoot remote access and site-to-site VPN solutions, including SSL VPN and IPsec VPN. Monitor security infrastructure performance, availability, security events, and system logs to proactively identify potential threats and operational issues. Perform security incident investigation, troubleshooting, root cause analysis (RCA), and corrective actions. Assess security vulnerabilities and implement appropriate mitigation measures in coordination with relevant stakeholders. Plan and execute security infrastructure upgrades, migrations, patching, and configuration changes with minimal service disruption. Conduct periodic security policy reviews, firewall rule optimization, and configuration audits. Ensure security infrastructure redundancy, high availability, disaster recovery readiness, and business continuity. Prepare and maintain technical documentation, network security diagrams, configuration records, IP matrices, and Methods of Procedure (MOPs). Coordinate with vendors, technical support teams, and internal departments to resolve complex security and operational issues. Ensure compliance with corporate security policies, standards, procedures, and industry best practices. Competencies Network Security Expertise: Strong knowledge of network security architecture, security protocols, network segmentation, ",
+  "matched": [
+   "vpn",
+   "firewall",
+   "troubleshooting",
+   "ipsec",
+   "monitoring",
+   "fortigate"
+  ],
+  "score": 95,
+  "msg_id": 116
  }
 }
