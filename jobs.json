@@ -1643,5 +1643,84 @@
   "score": 95,
   "visa_status": "no",
   "msg_id": 132
+ },
+ "45c3ee7738": {
+  "title": "Senior Network Engineer (m/w/d)",
+  "link": "https://de.linkedin.com/jobs/view/senior-network-engineer-m-w-d-at-adacor-4428920846",
+  "company": "Adacor",
+  "location": "Offenbach, Hesse, Germany",
+  "source": "LinkedIn",
+  "snippet": "Aufgaben, die dich und uns begeistern Du planst, installierst, konfigurierst und betreibstNetzwerkequipment für unsere Cloudinfrastrukturen in Rechenzentren. Du arbeitest an spannenden Kundenprojekten, z. B. BGP Anycast über mehrere Standorte mit HA-Firewall-Clustern oder DWDM-verbundenem Backend. Du übernimmst das Incident- und Problemmanagement und hinterfragst bestehende Lösungen, um neue Ansätze zu entwickeln. Mit deinem Know-how in BGP, OSPF, Firewalling & VPN sorgst du für einen sicheren und performanten Netzwerkbetrieb. Durch den Einsatz von Infrastructure as Code (IaC) oder Skripting optimierst du Prozesse und standardisierst Netzwerkbereitstellungen. Du bist kommunikativ und tauschst dich aktiv mit internen und externen Kunden aus, um Netzwerklösungen passgenau umzusetzen. Du übernimmst gelegentlich Bereitschaftsdienste sowie Wartungen außerhalb der Geschäftszeiten. Das bringst du mit Mehrjährige Erfahrung im Netzwerkbereich, vor allem im Troubleshooting & Security. Routing & Switching: Du kennst dich mit Juniper, Cisco oder HP Enterprise aus. Firewalling & VPN: Erfahrung mit IPSEC, NAT, Paketfilter, Remote Access. Nice to have, aber kein Muss: – IaC & Automatisierung (Ansible, Terraform) – Cloud-Erfahrung (Azure, AWS) – Skripting (Python, Bash) – Zertifizierungen (JNCIA/JNCIS, CCNA o. Ä.) Führerschein Klasse B für Rechenzentrums-Einsätze. Du willst dich weiterentwickeln, bist nicht auf einen Hersteller festgelegt und hast Lust auf neue Technologien. Du sprichst Deutsch auf C2-Niveau. Warum wir? Windows, macOS oder Linux? Deine Entscheidung 2 Remote Work Tage pro Woche Unbefristeter Arbeitsvertrag 30 Urlaubstage Flexible Arbeitszeiten Mentor:in Individuelle Einarbeitung Vereinbarkeit Beruf & Familie Betriebliches Gesundheitmanagement Eltern-Kind-Büro Corporate Benefit Programm Personal Trainer Gym Gamesroom mit Tischkicker, Pinball & mehr Mitarbeiterserver Dein Team stellt sich vor Wir sind ein 6-köpfiges Network Operations Team (Simon, Andreas, René, Niklas, Zhicheng und Kevin), das High-Performance-Netzwerke baut und betreibt. Wir lieben saubere Architekturen, hinterfragen Standards und haben keine Lust auf unnötige Komplexität. Bei uns zählt Hands-on-Mentalität, Pragmatismus & technischer Tiefgang. In dieser verantwortungsvollen und abwechslungsreichen Rolle arbeitest du mit modernen Technologien an der Weiterentwicklung und Automatisierung unserer Netzwerke – von BGP Anycast über mehrere Standorte bis zu Firewall-Clustern mit DWDM-Backend . Gleichzeitig hast du die Möglichkeit, dich kontinuierlich weiterzuentwickeln und neue Technologien in einem dynamischen und innovativen Umfeld zu gestalten. Datenschutz Informationen zu unserem Bewerberdatenschutz findest du hier: https://jobs.adacor.com/datenschutzerklaerung/#bewerber-ds Über uns Wir sind Adacor – ein Managed Cloud Provider mit rund 90 Mitarbeitenden und über 20 Jahren Erfahrung. Gemeinsam mit unseren Kund:innen entwickeln und betreiben wir individuelle Cloud-Lösungen auf AWS, Mi",
+  "visa_status": "unknown",
+  "matched": [
+   "vpn",
+   "bgp",
+   "cisco",
+   "routing",
+   "ipsec",
+   "firewall",
+   "ospf",
+   "switching",
+   "troubleshooting",
+   "python"
+  ],
+  "score": 95,
+  "msg_id": 134
+ },
+ "f1910bf8ff": {
+  "title": "Service Operation Engineer (m/w/d) Schwerpunkt Netzwerk / Security",
+  "link": "https://de.linkedin.com/jobs/view/service-operation-engineer-m-w-d-schwerpunkt-netzwerk-security-at-controlware-4489448051",
+  "company": "Controlware",
+  "location": "Dietzenbach, Hesse, Germany",
+  "source": "LinkedIn",
+  "snippet": "Warum Controlware? Mit ca. 400 Mio. EUR Umsatz und 1000 Mitarbeitern sind wir nicht nur einer der führenden unabhängigen IT-Dienstleister und Managed Service Provider in der DACH Region. Wir sind auch innovativ, fair und nachhaltig. Wir geben unseren hochqualifizierten Mitarbeitern die Möglichkeit sich in einem dynamischen Umfeld zu entwickeln. Ein hohes Maß an Entscheidungs- und Gestaltungsspielraum gehört dabei ebenso dazu, wie ein adäquates Einkommen, attraktive Entwicklungschancen und die Vereinbarkeit von Beruf und Familie. Wenn Du Dich angesprochen fühlst, dann bring Dich ein als: Service Operation Engineer (m/w/d) Schwerpunkt Netzwerk / Security Vertragsart: Vollzeit Standort: Dietzenbach Das erwartet Dich Du bist die erste Ansprechperson für unsere Kunden im First Level Netzwerk und Security Support Kundenbetreuung im operativen Tagesgeschäft, insbesondere die Bearbeitung und Steuerung von Kundenanfragen im Incident- und Changemanagement Administration von Installationen führender Netzwerk und Security Hersteller (z.B. Cisco, Alcatel Lucent, Fortinet, CheckPoint, Palo Alto Networks) in komplexen Infrastrukturen Monitoring, Troubleshooting und Performanceanalysen von technischen Störungen bei unseren Kundennetzwerken (LAN- /WLAN- und DWDM-Infrastruktur) Das zeichnet Dich aus Sicherer Umgang mit gängigen Netzwerk- oder Security-Technologien Abgeschlossene Berufsausbildung im Bereich IT / Telekommunikation bzw. vergleichbare mehrjährige Berufserfahrung Spaß an der Erarbeitung neuer Themen Kenntnisse in ITIL-Framework wünschenswert Kunden- und serviceorientiertes Denken und Handeln Analytische und konzeptionelle Fähigkeiten Sehr gute Deutschkenntnisse und gute Englischkenntnisse Hierauf kannst Du Dich freuen Flexible Arbeitszeiten für Deine individuelle Lebensplanung Vermögenswirksame Leistungen und unsere betriebliche Altersvorsorge Gesundheitsprogramme, denn Deine Gesundheit liegt uns am Herzen Weiterbildungsprogramme, die auf Dich maßgeschneidert werden Jobrad Eine wertschätzende Atmosphäre in einem großartigen Team Exklusive Mitarbeiterrabatte für eine erfolgreiche Schnäppchenjagd Die Arbeit bei einem der führenden Managed Service Provider Deutschlands",
+  "visa_status": "unknown",
+  "matched": [
+   "cisco",
+   "monitoring",
+   "troubleshooting",
+   "palo alto"
+  ],
+  "score": 84,
+  "msg_id": 135
+ },
+ "2bea9ec284": {
+  "title": "Network Engineer",
+  "link": "https://pl.linkedin.com/jobs/view/network-engineer-at-gamblingcareers-com-4500086979",
+  "company": "GamblingCareers.com",
+  "location": "Cracow, Małopolskie, Poland",
+  "source": "LinkedIn",
+  "snippet": "W firmie Aristocrat dążymy nieustannie do doskonałości i innowacji. Jako pionierzy w branży gier, jesteśmy zaangażowani w przesuwanie granic kreatywności i technologii, aby dostarczać najlepsze na świecie doświadczenia związane z grami. Nasza kultura sprzyja współpracy i integracji, zapewniając, że wkład każdego członka zespołu napędza nasz sukces. Poszukujemy doświadczonego i proaktywnego Inżyniera Sieci, który dołączy do naszego zespołu ITOps - Global Network Infrastructure. Ta rola jest kluczowa dla naszej misji, ponieważ będziesz odpowiedzialny/-a za rozwój, wdrożenie i optymalizację naszej przedsiębiorczej infrastruktury sieciowej. Jeśli szukasz możliwości pracy z nowoczesną technologią i chcesz być częścią światowej klasy zespołu, to idealna rola dla Ciebie! Zakres obowiązków Projektowanie, wdrażanie i utrzymywanie bezpiecznych i skalowalnych rozwiązań sieciowych w środowiskach LAN/WAN. Zarządzanie projektami związanymi z firewallami Palo Alto Networks, obejmującymi rozwój polityki, zapobieganie zagrożeniom i konfigurację VPN. Zarządzanie i optymalizacja infrastruktury bezprzewodowej i przełączania Aruba, w tym ClearPass i AirWave. Monitorowanie wydajności sieci i rozwiązywanie skomplikowanych problemów przy użyciu zaawansowanych narzędzi diagnostycznych. Implementacja i egzekwowanie wytycznych dotyczących bezpieczeństwa sieci oraz standardów zgodności. Współpraca z zespołami funkcjonalnymi w celu wsparcia projektów infrastrukturalnych i aplikacji biznesowych. Mentoring młodszych inżynierów i zapewnienie technicznego przywództwa w zespole. Prowadzenie szczegółowej dokumentacji konfiguracji sieci, diagramów i procedur operacyjnych. Udział w rotacji dyżurów i wsparcie działań związanych z reakcją na incydenty. Budowa i wsparcie rozwiązań opartych na ciemnych włóknach dla infrastruktury sieciowej o dużej przepustowości. Wymagania Tytuł licencjata w dziedzinie Informatyki, Technologii Informacyjnej lub pokrewnej (lub równoważne doświadczenie). Minimum 5 lat praktycznego doświadczenia w inżynierii sieci przedsiębiorstw. Znajomość pracy z firewallami Palo Alto Networks i rozwiązaniami sieciowymi Aruba. Dobre zrozumienie TCP/IP, protokołów routingu (OSPF, BGP), VLANów i subnettingu. Doświadczenie w pracy z narzędziami do monitorowania i analizy sieci (np. Wireshark, SolarWinds, PRTG). Umiejętność budowania i wdrażania bezpiecznych architektur sieciowych. Doskonałe umiejętności analityczne, komunikacyjne i dokumentacyjne. Preferowane certyfikaty takie jak PCNSE, CCNP lub równoważne. Doświadczenie w automatyzacji sieci i skryptowaniu (Python, Ansible) będzie dodatkowym atutem. Znajomość sieci chmurowych (AWS, Azure) i środowisk hybrydowych jest pożądana. O firmie: Aristocrat i Product Madness Aristocrat to australijska firma rozrywkowa i tworząca treści, napędzana technologią, aby dostarczać światowej klasy gry mobilne i kasynowe, które codziennie bawią miliony ludzi na całym świecie. Aristocrat ma trzy jednostki operacyjne, obejmujące regulowane gr",
+  "visa_status": "unknown",
+  "matched": [
+   "vpn",
+   "bgp",
+   "vlan",
+   "routing",
+   "firewall",
+   "ospf",
+   "python",
+   "palo alto",
+   "solarwinds"
+  ],
+  "score": 95,
+  "msg_id": 136
+ },
+ "1282100f85": {
+  "title": "IT Network Engineer",
+  "link": "https://nl.linkedin.com/jobs/view/it-network-engineer-at-supermicro-4446133768",
+  "company": "Supermicro",
+  "location": "’s-Hertogenbosch, North Brabant, Netherlands",
+  "source": "LinkedIn",
+  "snippet": "Job Req ID: 29204 About Supermicro Supermicro® is a Top Tier provider of advanced server, storage, and networking solutions for Data Center, Cloud Computing, Enterprise IT, Hadoop/ Big Data, Hyperscale, HPC and IoT/Embedded customers worldwide. We are amongst the fastest growing company among the Silicon Valley Top 50 technology firms. Our unprecedented global expansion has provided us with the opportunity to offer many new positions to the technology community. We seek talented, passionate, and committed engineers, technologists, and business leaders to join us to drive accelerated growth and technology-led innovation in the global marketplace. Job Summary Supermicro is looking for an IT Network Engineer to design, implement, and maintain high-performing and secure network infrastructures across LAN, WAN, and wireless environments. The role also involves providing end-user IT support and collaborating with stakeholders to align network solutions with business needs. The ideal candidate brings strong networking expertise, hands-on experience with key technologies, and a service-oriented mindset. Essential Duties And Responsibilities Design, implement, optimize, monitor, and maintain local (LAN), wide area (WAN), and wireless networks to ensure maximum availability, performance, and security. Configure and manage routers and switches. Implement and maintain firewalls and VPNs. Troubleshoot network connectivity issues and ensure timely resolution. Optimize network performance and traffic flow. Perform system upgrades and ongoing maintenance. Collaborate with internal stakeholders to align with business goals. Provide IT support to end users in addition to core networking responsibilities. Participate actively in IT-related projects Qualifications Minimum 5 years of experience in IT with a strong networking background. Familiar with networking protocols and infrastructure. Hands-on experience with Fortinet switches and firewalls, Palo Alto firewalls, and Aruba switches. English is required; Dutch is a pro. Service-oriented mindset with strong communication skills. Lives relatively close to the Super Micro EMEA office. EEO Statement Supermicro is an Equal Opportunity Employer and embraces diversity in our employee population. It is the policy of Supermicro to provide equal opportunity to all qualified applicants and employees without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, age, disability, protected veteran status or special disabled veteran, marital status, pregnancy, genetic information, or any other legally protected status.",
+  "visa_status": "unknown",
+  "matched": [
+   "vpn",
+   "data center",
+   "firewall",
+   "palo alto"
+  ],
+  "score": 84,
+  "msg_id": 137
  }
 }
