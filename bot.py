@@ -226,11 +226,9 @@ def job_id(link):
 
 def is_english(text):
     """
-    Enhanced English detection.
-    - >=85% of the letters must be plain ASCII (kills Cyrillic, Arabic,
-      Armenian and heavily accented Turkish text)
-    - enough common English words must appear; the bar scales with text
-      length so short titles are not unfairly rejected
+    STRICT English detection - rejects any non-English content.
+    - >=90% of the letters must be plain ASCII (stricter threshold)
+    - enough common English words must appear
     - check for non-English indicators (blacklist)
     - detect non-Latin scripts
     """
@@ -248,7 +246,7 @@ def is_english(text):
             0x0530 <= code <= 0x058F or 0x10A0 <= code <= 0x10FF):
             return False
     
-    # Check for non-English indicators
+    # Check for non-English indicators (more aggressive)
     text_lower = text.lower()
     for indicator in NON_EN_INDICATORS:
         if indicator in text_lower:
@@ -258,13 +256,22 @@ def is_english(text):
     if not letters:
         return False
     ascii_letters = [c for c in letters if c.isascii()]
-    if len(ascii_letters) / len(letters) < 0.85:
+    # STRICTER: 90% ASCII required (was 85%)
+    if len(ascii_letters) / len(letters) < 0.90:
         return False
     
     words = re.findall(r"[a-z']+", text_lower)
     hits = sum(1 for w in words if w in EN_WORDS)
-    # long texts: need 5 hits; short texts (titles): 2 is enough
-    needed = 5 if len(words) > 60 else 2
+    # STRICTER: require more English words, but reasonable for job titles
+    # long texts: need 8 hits; medium texts: 5 hits; short texts (titles): 2-3 hits
+    if len(words) > 60:
+        needed = 8
+    elif len(words) > 30:
+        needed = 5
+    elif len(words) > 15:
+        needed = 3
+    else:
+        needed = 2  # very short titles (8-15 words) need at least 2 English words
     return hits >= needed
 
 
@@ -870,8 +877,8 @@ def process_callbacks(seen, jobs_store, state):
 def propose(job, matched, score, jobs_store):
     jid = job_id(job["link"])
     
-    # Detect visa sponsorship
-    visa_status = detect_visa_sponsorship(f"{job['title']} {job.get('snippet', '')}")
+    # Use pre-detected visa status
+    visa_status = job.get('visa_status', 'unknown')
     visa_emoji = {
         'yes': "✅ Visa Sponsorship Available",
         'no': "❌ No Visa Sponsorship",
@@ -946,11 +953,23 @@ def main():
             rejected_lang += 1
             continue
 
+        # Detect visa sponsorship BEFORE scoring
+        visa_status = detect_visa_sponsorship(f"{job['title']} {job.get('snippet', '')}")
+        
+        # FILTER: Only allow 'yes' or 'unknown' visa status
+        if visa_status == 'no':
+            seen[job["link"]] = now_iso
+            rejected_lang += 1  # count as rejected
+            continue
+
         score, matched = score_job(job, my_skills)
         seen[job["link"]] = now_iso
         if score < MATCH_THRESHOLD:
             below_threshold += 1
             continue
+        
+        # Store visa status in job for propose()
+        job['visa_status'] = visa_status
         try:
             propose(job, matched, score, jobs_store)
             proposed += 1
