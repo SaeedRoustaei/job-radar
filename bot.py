@@ -23,7 +23,7 @@ import os
 import re
 import time
 from datetime import datetime, timedelta, timezone
-from urllib.parse import urljoin, quote
+from urllib.parse import urljoin, quote, urlsplit, urlunsplit, parse_qsl, urlencode
 
 import requests
 from bs4 import BeautifulSoup
@@ -54,7 +54,7 @@ SIGNATURE = (
 
 # English job-title keywords used to FIND candidate ads
 KEYWORDS = [
-    "network engineer", "network administrator", "network admin",
+    "it administrator", "it admin", "system administrator", "systems administrator", "network operations", "data centre", "network engineer", "network administrator", "network admin",
     "network specialist", "network technician", "networking",
     "noc engineer", "noc", "system engineer", "systems engineer",
     "infrastructure engineer", "routing", "switching", "cisco",
@@ -206,9 +206,7 @@ LINKEDIN_LOCATIONS = [
 # LinkedIn search keywords - optimized for Saeed's profile (Data Center/ACI focus)
 LINKEDIN_KEYWORDS = [
     "data center network engineer",
-    "cisco aci engineer",
-    "network engineer nexus",
-    "senior network engineer",
+    "network engineer", "noc engineer", "IT administrator",
 ]
 
 TG_CHANNELS = [
@@ -243,7 +241,17 @@ def clean(text):
 
 
 def stable_link(url):
-    return url.split("?")[0].split("#")[0]
+    return url.strip()  # Preserve the actual application URL, including opaque query values.
+
+
+def link_key(url):
+    parts = urlsplit(url)
+    pairs = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
+             if not k.lower().startswith('utm_') and k.lower() not in {'trackingid', 'trk', 'refid'}]
+    if parts.hostname and (parts.hostname == 'linkedin.com' or parts.hostname.endswith('.linkedin.com')):
+        if re.search(r'/jobs/view/[^/]*\d+/?$', parts.path):
+            return urlunsplit(parts._replace(query='', fragment=''))
+    return urlunsplit(parts._replace(query=urlencode(pairs), fragment=''))
 
 
 def job_id(link):
@@ -275,7 +283,7 @@ def is_english(text):
     # Check for non-English indicators (more aggressive)
     text_lower = text.lower()
     for indicator in NON_EN_INDICATORS:
-        if indicator in text_lower:
+        if re.search(r'\b' + re.escape(indicator) + r'\b', text_lower):
             return False
     
     letters = [c for c in text if c.isalpha()]
@@ -357,7 +365,7 @@ def location_allowed(location):
     tokens = [t.strip() for t in re.split(r"[,،]", low)]
     if any(t in {c.lower() for c in ALLOWED_COUNTRIES} for t in tokens):
         return True
-    return any(city in low for city in ALLOWED_CITIES)
+    return any(re.search(r'\b' + re.escape(city) + r'\b', low) for city in ALLOWED_CITIES)
 
 
 def company_type(job):
@@ -647,7 +655,7 @@ def indeed_search(keyword, location, country_code):
     Search Indeed for jobs.
     country_code examples: 'de' for Germany, 'at' for Austria, etc.
     """
-    base_url = f"https://www.indeed.{country_code}"
+    base_url = f"https://{country_code}.indeed.com"
     url = f"{base_url}/jobs?q={quote(keyword)}&l={quote(location)}"
     jobs = []
     
@@ -835,7 +843,7 @@ def eurojobs_search(keyword):
         loc = clean(loc_el.get_text()) if loc_el else ""
         
         # Only keep jobs in allowed countries
-        if loc and not location_allowed(loc):
+        if not location_allowed(loc):
             continue
         
         jobs.append({
@@ -1142,4 +1150,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from radar import run
+    run()
