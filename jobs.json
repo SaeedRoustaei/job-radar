@@ -2510,5 +2510,32 @@
   ],
   "score": 95,
   "msg_id": 172
+ },
+ "02ecd4e4b3": {
+  "title": "Network Engineer (Teletrabajo)",
+  "link": "https://es.linkedin.com/jobs/view/network-engineer-teletrabajo-at-grupo-ns-4475403372",
+  "company": "GRUPO NS",
+  "location": "Madrid, Community of Madrid, Spain",
+  "source": "LinkedIn",
+  "snippet": "Desde Grupo NS buscamos incorporar un/a Network Engineer Senior para participar en un proyecto estable en modalidad 100% remoto. Funciones Administración y operación de redes corporativas LAN/WAN. Gestión y configuración de routers y switches Cisco. Administración de routing y switching, trabajando con protocolos OSPF y BGP. Gestión de VLANs y QoS. Administración de soluciones VPN IPSec. Resolución de incidencias complejas y troubleshooting avanzado de red. Monitorización de infraestructuras de comunicaciones. Gestión y resolución de incidencias críticas en entornos de producción. Requisitos Experiencia de al menos cuatro años como Network Engineer / Ingeniero/a de Redes. Experiencia en administración y operación de redes LAN/WAN. Sólidos conocimientos de Routing y Switching Cisco. Experiencia con protocolos OSPF y BGP. Conocimientos de VLANs y QoS. Experiencia con VPN IPSec. Experiencia en troubleshooting avanzado de redes. Requisitos valorables Experiencia con Cisco ACI. Conocimientos de SD-WAN. Experiencia con Palo Alto, Fortinet y/o F5. Experiencia con Aruba. Conocimientos de automatización mediante Ansible o Python. Certificaciones CCNA y/o CCNP. Requisitos mínimos Experiencia de al menos cuatro años como Network Engineer / Ingeniero/a de Redes. Experiencia en administración y operación de redes LAN/WAN. Sólidos conocimientos de Routing y Switching Cisco. Experiencia con protocolos OSPF y BGP. Conocimientos de VLANs y QoS. Experiencia con VPN IPSec. Experiencia en troubleshooting avanzado de redes.",
+  "visa_status": "unknown",
+  "matched": [
+   "cisco aci",
+   "python",
+   "troubleshooting",
+   "wan",
+   "vpn",
+   "switching",
+   "routing",
+   "aci",
+   "ospf",
+   "bgp",
+   "cisco",
+   "ipsec",
+   "palo alto",
+   "vlan"
+  ],
+  "score": 95,
+  "msg_id": 173
  }
 }
