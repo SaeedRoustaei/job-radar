@@ -1,9 +1,13 @@
-"""Job Radar 10: separate collection, eligibility, delivery and manual actions."""
+"""Job Radar 11: strict screening and persistent delivery reservations."""
+import hashlib
+import os
+import subprocess
+import matching
 import html
 import json
 import re
 import time
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -35,11 +39,25 @@ def eligibility(text):
 
 
 def load():
-    if DB.exists():
-        return json.loads(DB.read_text(encoding='utf8'))
-    # Import only actually delivered legacy cards, NOT the old rejected/seen list.
-    old = sources.load_json('jobs.json', {})
-    return {'sent': {sources.link_key(j['link']): {'at': now(), 'status': 'sent'} for j in old.values() if j.get('msg_id') and j.get('link')}, 'pending': {}, 'offset': sources.load_json('state.json', {}).get('offset', 0)}
+    db = json.loads(DB.read_text(encoding='utf8')) if DB.exists() else {'sent': {}, 'pending': {}, 'offset': sources.load_json('state.json', {}).get('offset', 0)}
+    if db.get('version') != 11:
+        # Legacy queues only held snippets. Rebuild from original sources instead.
+        db['pending'] = {}
+        db['version'] = 11
+    for key, record in list(db['sent'].items()):
+        canonical = sources.link_key(record.get('link') or key)
+        if key != canonical:
+            db['sent'].setdefault(canonical, db['sent'].pop(key))
+    for name in ('jobs.json', 'seen.json'):
+        path = Path(name)
+        if not path.exists():
+            continue
+        old = json.loads(path.read_text(encoding='utf8'))
+        links = old if name == 'seen.json' else (r.get('link') for r in old.values())
+        for link in links:
+            if isinstance(link,str) and link.startswith(('http://','https://')):
+                db['sent'].setdefault(sources.link_key(link), {'at':now(), 'status':'legacy'})
+    return db
 
 
 def now():
@@ -52,6 +70,16 @@ def save(db):
     tmp.replace(DB)
 
 
+def digest(text):
+    return hashlib.sha256(' '.join(re.findall(r'\w+', text.casefold())).encode()).hexdigest()
+
+
+def duplicate(db, job):
+    return any((job.get('fingerprint') and r.get('fingerprint') == job['fingerprint']) or
+               (job.get('position') and r.get('position') == job['position'])
+               for r in db['sent'].values())
+
+
 def enqueue(db, job, skills):
     url = job['link']
     if urlsplit(url).scheme not in {'http', 'https'} or not urlsplit(url).hostname:
@@ -59,34 +87,61 @@ def enqueue(db, job, skills):
     key = sources.link_key(url)
     if key in db['sent'] or key in db['pending']:
         return
-    title, body = job['title'], job.get('snippet', '')
-    if not ROLE.search(f'{title} {body}' if job['source'].startswith('TG @') else title):
+    title = job['title']
+    country = matching.country(job.get('location',''))
+    if not country or not matching.role(title):
         return
-    if job['source'] == 'LinkedIn' and not body:
-        body = sources.linkedin_job_details(url)
+    body = matching.description(job)
+    if job['source'] == 'LinkedIn':
         time.sleep(2)
+    if not body or not matching.english(title, body):
+        return
+    score, matched = matching.match(title, body, skills)
+    if score < 80:
+        return
     visa, evidence = eligibility(title + '. ' + body)
     if visa == 'no':
         return
-    matched = sorted(s for s in skills if re.search(r'(?<!\w)' + re.escape(s) + r'(?!\w)', title + ' ' + body, re.I))
-    db['pending'][key] = dict(job, snippet=body[:350], visa=visa, evidence=evidence, skills=matched[:10])
+    company = job.get('company') or ''
+    position = digest(f'{title} {company} {country}') if company else None
+    body_key = digest(re.sub(r'https?://\S+', '', body))
+    card = dict(job, country=country, snippet=sources.clean(body)[:350], visa=visa, evidence=evidence,
+                skills=matched[:10], score=score, position=position, fingerprint=body_key)
+    if not duplicate(db, card):
+        db['pending'][key] = card
 
 
 def deliver(db):
-    for key, job in list(db['pending'].items()):
+    batch = []
+    for key, job in sorted(db['pending'].items(), key=lambda pair: -pair[1]['score']):
+        del db['pending'][key]
+        if key in db['sent'] or duplicate(db, job):
+            continue
         jid = sources.job_id(key)
+        db['sent'][key] = dict(id=jid, at=now(), status='unconfirmed', title=job['title'], link=job['link'], position=job['position'], fingerprint=job['fingerprint'])
+        batch.append((key, job, jid))
+    save(db)
+    if batch and os.getenv('RADAR_CHECKPOINT') == '1':
+        subprocess.run(['bash', 'persist.sh'], check=True)
+    for key, job, jid in batch:
         visa = 'اسپانسر ذکر شده' if job['visa'] == 'yes' else 'نامشخص؛ بررسی کن'
-        lines = [job['title'], ' | '.join(filter(None, [job.get('company'), job.get('location'), job['source']])), 'ویزا: ' + visa, job['evidence'], 'مهارت‌های مشترک: ' + (', '.join(job['skills']) or 'از متن موجود مشخص نیست'), job['snippet'] or 'شرح در دسترس نیست؛ اصل آگهی را ببین.']
+        country = job['country']
+        loc = job.get('location','')
+        lines = [matching.FLAGS[country] + ' ' + country, job['title'], f"🎯 تطابق تخمینی رزومه: {job['score']}%", ' | '.join(filter(None, [job.get('company'), loc if loc != country else '', job['source']])), 'ویزا: ' + visa, job['evidence'], 'مهارت‌های مشترک: ' + ', '.join(job['skills']), job['snippet']]
         keys = [[{'text': 'مشاهده آگهی / اپلای دستی', 'url': job['link']}], [{'text': 'اپلای کردم', 'callback_data': 'applied:'+jid}, {'text': 'رد کردم', 'callback_data': 'skip:'+jid}]]
         if PDF.is_file():
             keys.append([{'text': 'دریافت PDF رزومه', 'callback_data': 'pdf:'+jid}])
         try:
-            sources.send_message('\n'.join(html.escape(line) for line in lines if line), {'inline_keyboard': keys})
+            reply = sources.send_message('\n'.join(html.escape(line) for line in lines if line), {'inline_keyboard': keys})
+            db['sent'][key].update(msg_id=reply['result']['message_id'], status='sent')
         except Exception as exc:
-            print('[!] Delivery deferred:', type(exc).__name__)
-            continue
-        db['sent'][key] = {'id': jid, 'at': now(), 'status': 'sent', 'title': job['title'], 'link': job['link']}
-        del db['pending'][key]
+            code = getattr(getattr(exc, 'response', None), 'status_code', 0)
+            if 400 <= code < 500 and code != 408:
+                del db['sent'][key]
+                db['pending'][key] = job
+                print('[!] Telegram rejected; deferred:', code)
+            else:
+                print('[!] Unconfirmed, automatic retry disabled:', jid, type(exc).__name__)
         save(db)
         time.sleep(1.1)
 
@@ -122,10 +177,9 @@ def run():
         print('[!] Callback retry needed:', type(exc).__name__)
     if sources.CALLBACK_ONLY:
         return
-    deliver(db)
-    skills = sources.resume_skills(sources.load_resume())
-    cutoff = (datetime.now(timezone.utc) - timedelta(days=90)).isoformat()
-    db['sent'] = {k:r for k,r in db['sent'].items() if r['at'] >= cutoff or r['status'] in {'applied','skip'}}
+    skills = matching.skills(sources.load_resume())
+    if not skills:
+        raise SystemExit('Missing resume.txt or recognizable resume skills')
     for job in sources.collect_all():
         enqueue(db, job, skills)
     save(db)
