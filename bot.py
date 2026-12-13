@@ -146,44 +146,45 @@ ALLOWED_COUNTRIES = [
     "Iraq", "Tajikistan", "Armenia", "Turkey", "Uzbekistan", "Azerbaijan",
     "Austria", "Germany", "Poland", "Portugal", "Spain", "Netherlands",
 ]
-ALLOWED_CITIES = [
-    # Iraq
+CITY_GROUPS = {
+    'Iraq': [
     "baghdad", "erbil", "arbil", "hewler", "basra", "basrah", "mosul",
     "sulaymaniyah", "sulaimani", "slemani", "kirkuk", "najaf", "karbala",
     "duhok",
-    # Tajikistan
-    "dushanbe", "khujand", "bokhtar", "khorog", "istaravshan",
-    # Armenia
+    ], 'Tajikistan': ["dushanbe", "khujand", "bokhtar", "khorog", "istaravshan",
+    ], 'Armenia': [
     "yerevan", "erevan", "gyumri", "vanadzor",
-    # Turkey
+    ], 'Turkey': [
     "istanbul", "ankara", "izmir", "bursa", "antalya", "adana", "konya",
     "gaziantep", "kayseri", "gebze",
-    # Uzbekistan
+    ], 'Uzbekistan': [
     "tashkent", "toshkent", "samarkand", "samarqand", "bukhara",
     "namangan", "andijan", "nukus", "termez",
-    # Azerbaijan
+    ], 'Azerbaijan': [
     "baku", "baki", "sumqayit", "sumgait", "ganja", "ganca",
     "lankaran", "sheki", "saki", "mingachevir", "nakhchivan",
-    # Austria
+    ], 'Austria': [
     "vienna", "wien", "salzburg", "graz", "linz", "innsbruck",
-    # Germany
+    ], 'Germany': [
     "berlin", "munich", "münchen", "hamburg", "frankfurt", "cologne",
     "köln", "stuttgart", "düsseldorf", "dortmund", "essen", "leipzig",
     "bremen", "dresden", "hannover", "nuremberg", "nürnberg",
-    # Poland
+    ], 'Poland': [
     "warsaw", "warszawa", "krakow", "kraków", "wroclaw", "wrocław",
     "poznan", "poznań", "gdansk", "gdańsk", "szczecin", "bydgoszcz",
     "lublin", "katowice", "lodz", "łódź",
-    # Portugal
+    ], 'Portugal': [
     "lisbon", "lisboa", "porto", "braga", "coimbra", "funchal",
     "amadora", "almada",
-    # Spain
+    ], 'Spain': [
     "madrid", "barcelona", "valencia", "seville", "sevilla", "zaragoza",
     "málaga", "malaga", "murcia", "palma", "bilbao", "alicante",
-    # Netherlands
+    ], 'Netherlands': [
     "amsterdam", "rotterdam", "the hague", "den haag", "utrecht",
     "eindhoven", "groningen", "tilburg", "almere", "breda",
-]
+    ]
+}
+ALLOWED_CITIES = [city for cities in CITY_GROUPS.values() for city in cities]
 
 KEYWORD_RE = re.compile(
     "|".join(r"\b" + re.escape(k) + r"\b" for k in KEYWORDS),
@@ -229,7 +230,7 @@ TG_CHANNELS = [
     {"slug": "uzdev_jobs",               "country": "Uzbekistan"},
     {"slug": "uzjobsuz",                 "country": "Uzbekistan"},
     {"slug": "linkedinjobsuzbekistan",   "country": "Uzbekistan"},
-    {"slug": "itvacancykz",              "country": "Uzbekistan"},
+    {"slug": "workintj",                "country": "Tajikistan"},
     # Tajikistan (US Embassy — English-language vacancies in Dushanbe)
     {"slug": "usembassydushanbe",        "country": "Tajikistan"},
 ]
@@ -248,10 +249,19 @@ def link_key(url):
     parts = urlsplit(url)
     pairs = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
              if not k.lower().startswith('utm_') and k.lower() not in {'trackingid', 'trk', 'refid'}]
-    if parts.hostname and (parts.hostname == 'linkedin.com' or parts.hostname.endswith('.linkedin.com')):
-        if re.search(r'/jobs/view/[^/]*\d+/?$', parts.path):
-            return urlunsplit(parts._replace(query='', fragment=''))
-    return urlunsplit(parts._replace(query=urlencode(pairs), fragment=''))
+    host = (parts.hostname or '').removeprefix('www.')
+    if host == 'linkedin.com' or host.endswith('.linkedin.com'):
+        m = re.search(r'/jobs/view/(?:[^/]*-)?(\d+)/?$', parts.path)
+        ident = m[1] if m else dict(pairs).get('currentJobId', '')
+        if ident.isdigit():
+            return 'https://www.linkedin.com/jobs/view/' + ident
+    if re.search(r'(^|\.)indeed\.[a-z.]+$', host):
+        for field in ('jk','vjk'):
+            if dict(pairs).get(field):
+                return 'https://indeed.com/viewjob?jk=' + dict(pairs)[field]
+    if host == 't.me':
+        return 'https://t.me/' + parts.path.removeprefix('/s/').strip('/').lower()
+    return urlunsplit(('https', host, parts.path.rstrip('/'), urlencode(sorted(pairs)), ''))
 
 
 def job_id(link):
@@ -454,7 +464,7 @@ def make_cover_pdf(text):
 
 # ================================================================ sources
 def linkedin_job_details(link):
-    m = re.search(r"(\d{6,})", link.split("?")[0])
+    m = re.search(r'/jobs/view/(\d+)$', link_key(link))
     if not m:
         return ""
     url = f"https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{m.group(1)}"
@@ -467,7 +477,7 @@ def linkedin_job_details(link):
     desc = soup.select_one("div.show-more-less-html__markup")
     if not desc:
         return ""
-    return clean(desc.get_text(" ", strip=True))[:3000]
+    return desc.get_text('\n', strip=True)
 
 
 def get_with_retry(url):
@@ -629,7 +639,7 @@ def telegram_channel(channel):
         text_el = msg.select_one(".tgme_widget_message_text")
         if not text_el:
             continue
-        text = clean(text_el.get_text(" ", strip=True))
+        text = text_el.get_text('\n', strip=True)
         if len(text) < 10 or not KEYWORD_RE.search(text):
             continue
         date_el = msg.select_one("a.tgme_widget_message_date")
@@ -638,13 +648,13 @@ def telegram_channel(channel):
         link = stable_link(urljoin(url, date_el.get("href", "")))
         if link.rstrip("/") == url:
             continue
-        first_line = text.split(". ")[0][:90]
+        first_line = clean(text).split('. ')[0][:90]
         jobs.append({
             "title": first_line or "Telegram job post",
             "link": link, "company": "",
             "location": channel["country"],
             "source": f"TG @{channel['slug']}",
-            "snippet": text[:1500],
+            "snippet": text,
         })
     print(f"[+] TG @{channel['slug']}: {len(jobs)}")
     return jobs
